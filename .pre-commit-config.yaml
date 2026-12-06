@@ -1,0 +1,30 @@
+# Run with `prek run --all-files` (recommended) or `pre-commit run --all-files`
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: end-of-file-fixer
+        exclude: ^dist/|^fonts/
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: ^dist/|^fonts/
+
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: npx prettier --check .
+        language: system
+        types_or: [javascript, json, markdown, yaml]
+        pass_filenames: false
+
+      - id: eslint
+        name: eslint
+        entry: npm run lint
+        language: system
+        types: [javascript]
+        pass_filenames: false

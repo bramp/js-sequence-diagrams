@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+_site/
+fonts/
+package-lock.json
+test/*.html
+src/

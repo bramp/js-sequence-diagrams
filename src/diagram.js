@@ -145,19 +145,18 @@ ParseError.prototype = new Error();
 Diagram.ParseError = ParseError;
 
 Diagram.parse = function(input) {
-  // TODO jison v0.4.17 changed their API slightly, so parser is no longer defined:
-
   // Create the object to track state and deal with errors
-  parser.yy = new Diagram();
-  parser.yy.parseError = function(message, hash) {
+  grammar.yy = new Diagram();
+  grammar.yy.parseError = function(message, hash) {
     throw new ParseError(message, hash);
   };
 
   // Parse
-  var diagram = parser.parse(input);
+  var diagram = grammar.parse(input);
 
   // Then clean up the parseError key that a user won't care about
-  delete diagram.parseError;
+  if (diagram && typeof diagram === 'object') {
+    delete diagram.parseError;
+  }
   return diagram;
 };
-

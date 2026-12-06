@@ -1,77 +1,67 @@
-.PHONY : all test dependencies clean veryclean lint js css font
+.PHONY: all install format format-check analyze lint js css font test test-ci fix upgrade check-upgrade clean veryclean
 
-NODE_MODULES := node_modules/.bin
-BOWER_COMPONENTS := bower_components
+NODE_MODULES := $(CURDIR)/node_modules/.bin
 
-all: lint js css test
+all: format-check analyze js css test
+
+install:
+	npm ci
+
 js: dist/sequence-diagram-min.js dist/sequence-diagram-raphael-min.js dist/sequence-diagram-snap-min.js
 css: dist/sequence-diagram-min.css font
 font: dist/danielbd.woff2 dist/danielbd.woff
 
-node_modules: package.json
-	#
-	# NPM update needed.
-	#
-	npm update
-	touch $@
-
-bower_components: bower.json
-	#
-	# Bower update needed.
-	#
-	$(NODE_MODULES)/bower update
-	touch $@
-
-dependencies: node_modules bower_components
-
 clean:
-	-rm build/*
+	-rm -rf build/*
 	-git checkout -- dist
 
 veryclean: clean
 	-rm -rf node_modules
-	-rm -rf bower_components
 
-lint: dependencies package.json bower.json
-	$(NODE_MODULES)/jsonlint package.json -q
-	$(NODE_MODULES)/jsonlint bower.json -q
+format:
+	npx prettier --write .
 
-	$(NODE_MODULES)/eslint src/*.js
-	$(NODE_MODULES)/eslint test/*.js
+format-check:
+	npx prettier --check .
 
-test: dependencies dist/sequence-diagram-min.js
+analyze:
+	npm run lint
 
-	# Test the un-minifed file (with underscore)
+lint: analyze
+
+fix:
+	npx eslint --fix .
+	npx prettier --write .
+
+upgrade:
+	npm update
+
+check-upgrade:
+	npm outdated || true
+
+test: dist/sequence-diagram-min.js
+	# Test the un-minified file (with underscore)
 	$(NODE_MODULES)/qunit \
-		-c dist/sequence-diagram.js \
-		-t test/*-tests.js \
-		-d test/*-mock.js $(BOWER_COMPONENTS)/underscore/underscore-min.js
+		--require ./test/underscore-shim.js \
+		--require ./test/mocks.js \
+		--require ./test/diagram-shim.js \
+		test/grammar-tests.js
 
-	# Test the un-minifed file (with lodash)
+	# Test the un-minified file (with lodash)
 	$(NODE_MODULES)/qunit \
-		-c dist/sequence-diagram.js \
-		-t test/*-tests.js \
-		-d test/*-mock.js $(BOWER_COMPONENTS)/lodash/dist/lodash.min.js
+		--require ./test/lodash-shim.js \
+		--require ./test/mocks.js \
+		--require ./test/diagram-shim.js \
+		test/grammar-tests.js
 
-	# Test the minifed file (with underscore)
-	$(NODE_MODULES)/qunit \
-		-c dist/sequence-diagram-min.js \
-		-t test/*-tests.js \
-		-d test/*-mock.js $(BOWER_COMPONENTS)/underscore/underscore-min.js
-
-	# Test the minifed file (with lodash)
-	$(NODE_MODULES)/qunit \
-		-c dist/sequence-diagram-min.js \
-		-t test/*-tests.js \
-		-d test/*-mock.js $(BOWER_COMPONENTS)/lodash/dist/lodash.min.js
+test-ci: format-check analyze js css test
 
 build/grammar.js: src/grammar.jison
 	mkdir -p build
 	$(NODE_MODULES)/jison $< -o $@.tmp
 
-	# After building the grammar, run it through the uglifyjs to fix some non-strict issues.
-	# Until https://github.com/zaach/jison/issues/285 is fixed, we must do this to create valid non-minified code.
-	$(NODE_MODULES)/uglifyjs \
+	# After building the grammar, run it through terser to fix some non-strict issues.
+	$(NODE_MODULES)/terser \
 		$@.tmp -o $@ \
 		--comments all --compress --beautify
 
@@ -88,10 +78,12 @@ dist/sequence-diagram.js: src/main.js build/diagram-grammar.js src/jquery-plugin
 
 # Combine just Raphael theme
 dist/sequence-diagram-raphael.js: src/main.js build/diagram-grammar.js src/jquery-plugin.js src/sequence-diagram.js src/theme.js src/theme-raphael.js fonts/daniel/daniel_700.font.js
+	mkdir -p dist
 	$(NODE_MODULES)/preprocess $< . -RAPHAEL=true > $@
 
 # Combine just Snap.svg theme
 dist/sequence-diagram-snap.js: src/main.js build/diagram-grammar.js src/jquery-plugin.js src/sequence-diagram.js src/theme.js src/theme-snap.js
+	mkdir -p dist
 	$(NODE_MODULES)/preprocess $< . -SNAP=true > $@
 
 dist/sequence-diagram.css: src/sequence-diagram.css
@@ -99,9 +91,9 @@ dist/sequence-diagram.css: src/sequence-diagram.css
 
 # Minify the CSS
 dist/sequence-diagram-min.css: dist/sequence-diagram.css
-	$(NODE_MODULES)/minify --output $@ $<
+	$(NODE_MODULES)/minify $< > $@
 
-# Move some fonts TODO optomise the fonts
+# Move some fonts TODO optimize the fonts
 dist/%.woff: fonts/daniel/%.woff
 	cp $< $@
 
@@ -110,12 +102,7 @@ dist/%.woff2: fonts/daniel/%.woff2
 
 # Minify the final javascript
 dist/%-min.js dist/%-min.js.map: dist/%.js
-
-	#
-	# Please ignore the warnings below (these are in combined js code)
-	#
-	$(NODE_MODULES)/uglifyjs \
+	$(NODE_MODULES)/terser \
 		$< -o $@ \
-		--compress --comments --lint \
-		--source-map $@.map \
-		--source-map-url `basename $<`
+		--compress --comments \
+		--source-map "url='$*-min.js.map'"

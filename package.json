@@ -1,23 +1,44 @@
 {
   "name": "js-sequence-diagrams",
+  "version": "2.0.1",
+  "description": "Generates UML sequence diagrams from simple text",
+  "homepage": "https://bramp.github.io/js-sequence-diagrams/",
   "repository": {
     "type": "git",
     "url": "https://github.com/bramp/js-sequence-diagrams.git"
   },
   "license": "BSD-2-Clause",
-  "devDependencies": {
-    "bower": "1.8.x",
-    "eslint": "3.16.x",
-    "eslint-config-google": "0.7.x",
-    "jison": "0.4.15",
-    "jshint": "2.9.x",
-    "jsonlint": "1.6.x",
-    "minifier": "0.8.x",
-    "preprocessor": "1.4.x",
-    "qunit": "0.9.x",
-    "uglify-js": "2.8.x"
+  "main": "dist/sequence-diagram-min.js",
+  "keywords": [
+    "uml",
+    "sequence",
+    "diagram"
+  ],
+  "engines": {
+    "node": ">=20"
   },
   "scripts": {
-    "test": "make test"
+    "test": "make test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "build": "make"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "jison": "^0.4.18",
+    "jquery": "^3.7.1",
+    "lodash": "^4.17.21",
+    "minify": "^11.0.1",
+    "preprocessor": "^1.4.0",
+    "prettier": "^3.2.5",
+    "qunit": "^2.20.0",
+    "raphael": "^2.3.0",
+    "seedrandom": "^3.0.5",
+    "snapsvg": "^0.5.1",
+    "terser": "^5.31.0",
+    "underscore": "^1.13.6",
+    "webfontloader": "^1.6.28"
   }
 }

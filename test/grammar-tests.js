@@ -1,70 +1,74 @@
-function assertSingleActor(d, alias, name) {
-
+function assertSingleActor(assert, d, alias, name) {
   name = name || alias;
 
-  equal(d.actors.length, 1, 'Correct actors count');
+  assert.equal(d.actors.length, 1, "Correct actors count");
 
   var a = d.actors[0];
-  equal(a.name, name, 'Actors A\'s name');
-  equal(a.alias, alias, 'Actors A\'s alias');
-  equal(a.index, 0, 'Actors A\'s index');
+  assert.equal(a.name, name, "Actors A's name");
+  assert.equal(a.alias, alias, "Actors A's alias");
+  assert.equal(a.index, 0, "Actors A's index");
 }
 
-function assertSingleArrow(d, arrowtype, linetype, actorA, actorB, message) {
+function assertSingleArrow(
+  assert,
+  d,
+  arrowtype,
+  linetype,
+  actorA,
+  actorB,
+  message,
+) {
+  actorA = actorA || "A";
+  actorB = actorB || "B";
+  message = message || "Message";
 
-  actorA = actorA || 'A';
-  actorB = actorB || 'B';
-  message = message || 'Message';
-
-  equal(d.actors.length, 2, 'Correct actors count');
+  assert.equal(d.actors.length, 2, "Correct actors count");
 
   var a = d.actors[0];
   var b = d.actors[1];
-  equal(a.name, actorA, 'Actors A name');
-  equal(b.name, actorB, 'Actors B name');
+  assert.equal(a.name, actorA, "Actors A name");
+  assert.equal(b.name, actorB, "Actors B name");
 
-  equal(d.signals.length, 1, 'Correct signals count');
-  equal(d.signals[0].type, 'Signal', 'Correct signal type');
-  equal(d.signals[0].actorA, a, 'Actors A');
-  equal(d.signals[0].actorB, b, 'Actors B');
+  assert.equal(d.signals.length, 1, "Correct signals count");
+  assert.equal(d.signals[0].type, "Signal", "Correct signal type");
+  assert.equal(d.signals[0].actorA, a, "Actors A");
+  assert.equal(d.signals[0].actorB, b, "Actors B");
 
-  equal(d.signals[0].message, message, 'Signal message');
+  assert.equal(d.signals[0].message, message, "Signal message");
 
-  equal(d.signals[0].arrowtype, arrowtype, 'Arrowhead type');
-  equal(d.signals[0].linetype, linetype, 'Line type');
+  assert.equal(d.signals[0].arrowtype, arrowtype, "Arrowhead type");
+  assert.equal(d.signals[0].linetype, linetype, "Line type");
 }
 
-function assertSingleNote(d, placement, actors, message) {
+function assertSingleNote(assert, d, placement, actors, message) {
+  message = message || "Message";
 
-  message = message || 'Message';
-
-  equal(d.signals.length, 1, 'Correct notes count');
+  assert.equal(d.signals.length, 1, "Correct notes count");
 
   var note = d.signals[0];
-  equal(note.type, 'Note', 'Correct signal type');
-  equal(note.placement, placement, 'Correct signal placement');
-  equal(note.message, message, 'Correct signal message');
+  assert.equal(note.type, "Note", "Correct signal type");
+  assert.equal(note.placement, placement, "Correct signal placement");
+  assert.equal(note.message, message, "Correct signal message");
 
   if (_.isArray(actors)) {
-    equal(_.isArray(d.actors), true, 'Correct actors array');
-    equal(d.actors.length, actors.length, 'Correct actors count');
+    assert.equal(_.isArray(d.actors), true, "Correct actors array");
+    assert.equal(d.actors.length, actors.length, "Correct actors count");
 
-    equal(note.actor.length, actors.length, 'Correct note actors');
+    assert.equal(note.actor.length, actors.length, "Correct note actors");
     for (var i = 0; i < actors.length; i++) {
-      equal(d.actors[i].name, actors[i], 'Correct actor');
-      equal(note.actor[i].name, actors[i], 'Correct note actor');
+      assert.equal(d.actors[i].name, actors[i], "Correct actor");
+      assert.equal(note.actor[i].name, actors[i], "Correct note actor");
     }
-
   } else {
-    equal(d.actors.length, 1, 'Correct actors count');
-    equal(note.actor.name, actors, 'Correct note actor');
+    assert.equal(d.actors.length, 1, "Correct actors count");
+    assert.equal(note.actor.name, actors, "Correct note actor");
   }
 }
 
-function assertEmptyDocument(d) {
-  equal(d.title, undefined, 'No title');
-  equal(d.actors.length,  0, 'Zero actors');
-  equal(d.signals.length, 0, 'Zero signals');
+function assertEmptyDocument(assert, d) {
+  assert.equal(d.title, undefined, "No title");
+  assert.equal(d.actors.length, 0, "Zero actors");
+  assert.equal(d.signals.length, 0, "Zero signals");
 }
 
 var LINETYPE = Diagram.LINETYPE;
@@ -72,138 +76,270 @@ var ARROWTYPE = Diagram.ARROWTYPE;
 var PLACEMENT = Diagram.PLACEMENT;
 
 /*
-function regextest(regex, string) {
+function regexQUnit.test(regex, string) {
 	console.log(string, regex.exec(string));
 }
 
-test("Regex Tests", function() {
+QUnit.test("Regex Tests", function(assert) {
 	// These are here to debug regex problems with unicode
 	//var r = /[^\->:\n,]+\b/;
 	var r = /[^\->:\n,]+/;
-	regextest(r, "blah");
-	regextest(r, "bl:ah");
-	regextest(r, "中国");
-	regextest(r, " 中国 ");
+	regexQUnit.test(r, "blah");
+	regexQUnit.test(r, "bl:ah");
+	regexQUnit.test(r, "中国");
+	regexQUnit.test(r, " 中国 ");
 
-	regextest(/^(.+) as (\S+)\s*$/i, "blah");
-	regextest(/^(.+) as (\S+)\s*$/i, " as as as b");
+	regexQUnit.test(/^(.+) as (\S+)\s*$/i, "blah");
+	regexQUnit.test(/^(.+) as (\S+)\s*$/i, " as as as b");
 });
 */
 
-test('Solid Arrow', function() {
-  var d = Diagram.parse('A->B: Message');
-  assertSingleArrow(d, ARROWTYPE.FILLED, LINETYPE.SOLID);
+QUnit.test("Solid Arrow", function (assert) {
+  var d = Diagram.parse("A->B: Message");
+  assertSingleArrow(assert, d, ARROWTYPE.FILLED, LINETYPE.SOLID);
 });
 
-test('Dashed Arrow', function() {
-  var d = Diagram.parse('A-->B: Message');
-  assertSingleArrow(d, ARROWTYPE.FILLED, LINETYPE.DOTTED);
+QUnit.test("Dashed Arrow", function (assert) {
+  var d = Diagram.parse("A-->B: Message");
+  assertSingleArrow(assert, d, ARROWTYPE.FILLED, LINETYPE.DOTTED);
 });
 
-test('Solid Open Arrow', function() {
-  var d = Diagram.parse('A->>B: Message');
-  assertSingleArrow(d, ARROWTYPE.OPEN, LINETYPE.SOLID);
+QUnit.test("Solid Open Arrow", function (assert) {
+  var d = Diagram.parse("A->>B: Message");
+  assertSingleArrow(assert, d, ARROWTYPE.OPEN, LINETYPE.SOLID);
 });
 
-test('Dashed Open Arrow', function() {
-  var d = Diagram.parse('A-->>B: Message');
-  assertSingleArrow(d, ARROWTYPE.OPEN, LINETYPE.DOTTED);
+QUnit.test("Dashed Open Arrow", function (assert) {
+  var d = Diagram.parse("A-->>B: Message");
+  assertSingleArrow(assert, d, ARROWTYPE.OPEN, LINETYPE.DOTTED);
 });
 
-test('Titles', function() {
-  equal(Diagram.parse('Title: title').title, 'title', 'Title');
-  equal(Diagram.parse('Title: line1\\nline2').title, 'line1\nline2', 'Multiline Title');
-  equal(Diagram.parse('Title title').title, 'title', 'Title without colon');
-  equal(Diagram.parse('Title:: title').title, ': title', 'Title with multiple colons');
+QUnit.test("Titles", function (assert) {
+  assert.equal(Diagram.parse("Title: title").title, "title", "Title");
+  assert.equal(
+    Diagram.parse("Title: line1\\nline2").title,
+    "line1\nline2",
+    "Multiline Title",
+  );
+  assert.equal(
+    Diagram.parse("Title title").title,
+    "title",
+    "Title without colon",
+  );
+  assert.equal(
+    Diagram.parse("Title:: title").title,
+    ": title",
+    "Title with multiple colons",
+  );
 });
 
-test('Unicode', function() {
-  equal(Diagram.parse('Title: 中国').title, '中国', 'Unicode Title');
-  assertEmptyDocument(Diagram.parse('# 中国'));
-  assertSingleActor(Diagram.parse('Participant 中国'), '中国');
-  assertSingleActor(Diagram.parse('Participant 中国 as alias'), 'alias', '中国');
-  assertSingleActor(Diagram.parse('中国->中国: Message'), '中国');
+QUnit.test("Unicode", function (assert) {
+  assert.equal(Diagram.parse("Title: 中国").title, "中国", "Unicode Title");
+  assertEmptyDocument(assert, Diagram.parse("# 中国"));
+  assertSingleActor(assert, Diagram.parse("Participant 中国"), "中国");
+  assertSingleActor(
+    assert,
+    Diagram.parse("Participant 中国 as alias"),
+    "alias",
+    "中国",
+  );
+  assertSingleActor(assert, Diagram.parse("中国->中国: Message"), "中国");
 });
 
-test('Empty documents', function() {
-  assertEmptyDocument(Diagram.parse(''));
-  assertEmptyDocument(Diagram.parse(' \t\n'));
-  assertEmptyDocument(Diagram.parse('\r\n\r\n'));
+QUnit.test("Empty documents", function (assert) {
+  assertEmptyDocument(assert, Diagram.parse(""));
+  assertEmptyDocument(assert, Diagram.parse(" \t\n"));
+  assertEmptyDocument(assert, Diagram.parse("\r\n\r\n"));
 });
 
-test('Whitespace', function() {
-  assertSingleArrow(Diagram.parse('  A  -  > B  : Message  '), ARROWTYPE.FILLED, LINETYPE.SOLID);
-  assertSingleArrow(Diagram.parse('\n\nA->B: Message\n\n'), ARROWTYPE.FILLED, LINETYPE.SOLID);
+QUnit.test("Whitespace", function (assert) {
+  assertSingleArrow(
+    assert,
+    Diagram.parse("  A  -  > B  : Message  "),
+    ARROWTYPE.FILLED,
+    LINETYPE.SOLID,
+  );
+  assertSingleArrow(
+    assert,
+    Diagram.parse("\n\nA->B: Message\n\n"),
+    ARROWTYPE.FILLED,
+    LINETYPE.SOLID,
+  );
 
-  assertSingleActor(Diagram.parse('  A  -> A: blah'), 'A');
+  assertSingleActor(assert, Diagram.parse("  A  -> A: blah"), "A");
 });
 
-test('Comments', function() {
+QUnit.test("Comments", function (assert) {
   // Comments must be on lines on their own
-  assertEmptyDocument(Diagram.parse('#'));
-  assertEmptyDocument(Diagram.parse('# comment'));
-  assertEmptyDocument(Diagram.parse(' # comment'));
-  assertEmptyDocument(Diagram.parse('# A->B: Title'));
+  assertEmptyDocument(assert, Diagram.parse("#"));
+  assertEmptyDocument(assert, Diagram.parse("# comment"));
+  assertEmptyDocument(assert, Diagram.parse(" # comment"));
+  assertEmptyDocument(assert, Diagram.parse("# A->B: Title"));
 
   // If # is encountered elsewhere, it is part of the names
-  assertSingleArrow(Diagram.parse('A#->B: Message'), ARROWTYPE.FILLED, LINETYPE.SOLID, 'A#', 'B');
-  assertSingleArrow(Diagram.parse('A->B#: Message'), ARROWTYPE.FILLED, LINETYPE.SOLID, 'A', 'B#');
-  assertSingleArrow(Diagram.parse('A->B: Message # not a comment'), ARROWTYPE.FILLED,
-      LINETYPE.SOLID, 'A', 'B', 'Message # not a comment');
+  assertSingleArrow(
+    assert,
+    Diagram.parse("A#->B: Message"),
+    ARROWTYPE.FILLED,
+    LINETYPE.SOLID,
+    "A#",
+    "B",
+  );
+  assertSingleArrow(
+    assert,
+    Diagram.parse("A->B#: Message"),
+    ARROWTYPE.FILLED,
+    LINETYPE.SOLID,
+    "A",
+    "B#",
+  );
+  assertSingleArrow(
+    assert,
+    Diagram.parse("A->B: Message # not a comment"),
+    ARROWTYPE.FILLED,
+    LINETYPE.SOLID,
+    "A",
+    "B",
+    "Message # not a comment",
+  );
 
-  equal(Diagram.parse('Title: title # not a comment').title, 'title # not a comment');
-  assertSingleNote(Diagram.parse('note left of A: Message # not a comment'), PLACEMENT.LEFTOF, 'A',
-      'Message # not a comment');
+  assert.equal(
+    Diagram.parse("Title: title # not a comment").title,
+    "title # not a comment",
+  );
+  assertSingleNote(
+    assert,
+    Diagram.parse("note left of A: Message # not a comment"),
+    PLACEMENT.LEFTOF,
+    "A",
+    "Message # not a comment",
+  );
 });
 
-test('Notes', function() {
-  assertSingleNote(Diagram.parse('Note left of A: Message'), PLACEMENT.LEFTOF, 'A');
-  assertSingleNote(Diagram.parse('Note right of A: Message'), PLACEMENT.RIGHTOF, 'A');
-  assertSingleNote(Diagram.parse('Note over A: Message'), PLACEMENT.OVER, 'A');
-  assertSingleNote(Diagram.parse('Note over A,B: Message'), PLACEMENT.OVER, ['A', 'B']);
+QUnit.test("Notes", function (assert) {
+  assertSingleNote(
+    assert,
+    Diagram.parse("Note left of A: Message"),
+    PLACEMENT.LEFTOF,
+    "A",
+  );
+  assertSingleNote(
+    assert,
+    Diagram.parse("Note right of A: Message"),
+    PLACEMENT.RIGHTOF,
+    "A",
+  );
+  assertSingleNote(
+    assert,
+    Diagram.parse("Note over A: Message"),
+    PLACEMENT.OVER,
+    "A",
+  );
+  assertSingleNote(
+    assert,
+    Diagram.parse("Note over A,B: Message"),
+    PLACEMENT.OVER,
+    ["A", "B"],
+  );
 
   // We don't allow "as X" when referencing an actor
-  assertSingleNote(Diagram.parse('Note over C as A,B: Message'), PLACEMENT.OVER, ['C as A', 'B']);
+  assertSingleNote(
+    assert,
+    Diagram.parse("Note over C as A,B: Message"),
+    PLACEMENT.OVER,
+    ["C as A", "B"],
+  );
 });
 
-test('Participants', function() {
-  assertSingleActor(Diagram.parse('Participant Bob'), 'Bob');
-  assertSingleActor(Diagram.parse('Participant Name with spaces'), 'Name with spaces');
-  assertSingleActor(Diagram.parse('Participant Name with spaces as alias'),
-      'alias', 'Name with spaces');
-  assertSingleActor(Diagram.parse('Participant Name with \'as\' in it'), 'Name with \'as\' in it');
-  assertSingleActor(Diagram.parse('Participant Double as as alias'), 'alias', 'Double as');
-  assertSingleActor(Diagram.parse('Participant Bob \\n with newline'), 'Bob \n with newline');
-  assertSingleActor(Diagram.parse('Participant Bob \\n with newline as alias'),
-      'alias', 'Bob \n with newline');
-  assertSingleActor(Diagram.parse('Participant Object'), 'Object');
+QUnit.test("Participants", function (assert) {
+  assertSingleActor(assert, Diagram.parse("Participant Bob"), "Bob");
+  assertSingleActor(
+    assert,
+    Diagram.parse("Participant Name with spaces"),
+    "Name with spaces",
+  );
+  assertSingleActor(
+    assert,
+    Diagram.parse("Participant Name with spaces as alias"),
+    "alias",
+    "Name with spaces",
+  );
+  assertSingleActor(
+    assert,
+    Diagram.parse("Participant Name with 'as' in it"),
+    "Name with 'as' in it",
+  );
+  assertSingleActor(
+    assert,
+    Diagram.parse("Participant Double as as alias"),
+    "alias",
+    "Double as",
+  );
+  assertSingleActor(
+    assert,
+    Diagram.parse("Participant Bob \\n with newline"),
+    "Bob \n with newline",
+  );
+  assertSingleActor(
+    assert,
+    Diagram.parse("Participant Bob \\n with newline as alias"),
+    "alias",
+    "Bob \n with newline",
+  );
+  assertSingleActor(assert, Diagram.parse("Participant Object"), "Object");
 });
 
-test('Newlines', function() {
-  assertSingleActor(Diagram.parse('Participant A\nNote left of A: Hello'), 'A');
-  assertSingleActor(Diagram.parse('Participant A\rNote left of A: Hello'), 'A');
-  assertSingleActor(Diagram.parse('Participant A\r\nNote left of A: Hello'), 'A');
+QUnit.test("Newlines", function (assert) {
+  assertSingleActor(
+    assert,
+    Diagram.parse("Participant A\nNote left of A: Hello"),
+    "A",
+  );
+  assertSingleActor(
+    assert,
+    Diagram.parse("Participant A\rNote left of A: Hello"),
+    "A",
+  );
+  assertSingleActor(
+    assert,
+    Diagram.parse("Participant A\r\nNote left of A: Hello"),
+    "A",
+  );
 });
 
-test('Quoted names', function() {
-  assertSingleArrow(Diagram.parse('"->:"->B: M'), ARROWTYPE.FILLED, LINETYPE.SOLID,
-      '->:', 'B', 'M');
-  assertSingleArrow(Diagram.parse('A->"->:": M'), ARROWTYPE.FILLED, LINETYPE.SOLID,
-      'A', '->:', 'M');
-  assertSingleActor(Diagram.parse('Participant "->:"'), '->:');
+QUnit.test("Quoted names", function (assert) {
+  assertSingleArrow(
+    assert,
+    Diagram.parse('"->:"->B: M'),
+    ARROWTYPE.FILLED,
+    LINETYPE.SOLID,
+    "->:",
+    "B",
+    "M",
+  );
+  assertSingleArrow(
+    assert,
+    Diagram.parse('A->"->:": M'),
+    ARROWTYPE.FILLED,
+    LINETYPE.SOLID,
+    "A",
+    "->:",
+    "M",
+  );
+  assertSingleActor(assert, Diagram.parse('Participant "->:"'), "->:");
 });
 
-test('API', function() {
+QUnit.test("API", function (assert) {
   // Public API
-  ok(typeof Diagram.parse == 'function');
+  assert.ok(typeof Diagram.parse == "function");
 
-  var d = Diagram.parse('Participant A');
-  ok(d instanceof Diagram);
-  ok(typeof d.drawSVG == 'function');
+  var d = Diagram.parse("Participant A");
+  assert.ok(d instanceof Diagram);
+  assert.ok(typeof d.drawSVG == "function");
 
   // Private API
-  ok(typeof d.getActor == 'function');
-  ok(typeof d.getActorWithAlias == 'function');
-  ok(typeof d.setTitle == 'function');
-  ok(typeof d.addSignal == 'function');
+  assert.ok(typeof d.getActor == "function");
+  assert.ok(typeof d.getActorWithAlias == "function");
+  assert.ok(typeof d.setTitle == "function");
+  assert.ok(typeof d.addSignal == "function");
 });
