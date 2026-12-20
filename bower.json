@@ -2,7 +2,7 @@
   "name": "js-sequence-diagrams-site",
   "authors": "Andrew Brampton (bramp.net)",
   "description": "Generates UML sequence diagrams from simple text",
-  "homepage": "https://bramp.github.io/js-sequence-diagrams/",
+  "homepage": "https://bramp.net/js-sequence-diagrams/",
   "keywords": [
     "uml",
     "sequence",
