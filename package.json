@@ -37,7 +37,7 @@
     "raphael": "^2.3.0",
     "seedrandom": "^3.0.5",
     "snapsvg": "^0.5.1",
-    "terser": "^5.31.0",
+    "terser": "^5.51.4",
     "underscore": "^1.13.6",
     "webfontloader": "^1.6.28"
   }
