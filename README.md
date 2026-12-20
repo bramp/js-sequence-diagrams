@@ -8,7 +8,7 @@ by Andrew Brampton ([bramp.net](https://bramp.net)) (c) 2012-2026
 
 [![Test](https://github.com/bramp/js-sequence-diagrams/actions/workflows/test.yml/badge.svg)](https://github.com/bramp/js-sequence-diagrams/actions/workflows/test.yml) [![License](https://img.shields.io/npm/l/js-sequence-diagrams.svg)](LICENCE)
 
-[Demo & Documentation](https://bramp.github.io/js-sequence-diagrams/)
+[Demo & Documentation](https://bramp.net/js-sequence-diagrams/)
 
 ---
 
@@ -24,7 +24,7 @@ Bob-->Alice: I am good thanks!
 
 into
 
-![Sample generated UML diagram](https://bramp.github.io/js-sequence-diagrams/images/sample.svg)
+![Sample generated UML diagram](https://bramp.net/js-sequence-diagrams/images/sample.svg)
 
 ## Requirements
 
@@ -80,7 +80,7 @@ or use jQuery to do all the work:
 </script>
 ```
 
-For full examples check out [the demo site](https://bramp.github.io/js-sequence-diagrams/).
+For full examples check out [the demo site](https://bramp.net/js-sequence-diagrams/).
 
 ## Options
 

@@ -1,5 +1,5 @@
 /** js sequence diagrams 2.0.1
- *  https://bramp.github.io/js-sequence-diagrams/
+ *  https://bramp.net/js-sequence-diagrams/
  *  (c) 2012-2017 Andrew Brampton (bramp.net)
  *  @license Simplified BSD license.
  */
@@ -9,7 +9,7 @@
 
 // The following are included by preprocessor */
 /** js sequence diagrams
- *  https://bramp.github.io/js-sequence-diagrams/
+ *  https://bramp.net/js-sequence-diagrams/
  *  (c) 2012-2017 Andrew Brampton (bramp.net)
  *  Simplified BSD license.
  */
@@ -293,7 +293,7 @@ Diagram.parse = function(input) {
 };
 
 /** js sequence diagrams
- *  https://bramp.github.io/js-sequence-diagrams/
+ *  https://bramp.net/js-sequence-diagrams/
  *  (c) 2012-2017 Andrew Brampton (bramp.net)
  *  Simplified BSD license.
  */
@@ -768,7 +768,7 @@ _.extend(BaseTheme.prototype, {
 });
 
 /** js sequence diagrams
- *  https://bramp.github.io/js-sequence-diagrams/
+ *  https://bramp.net/js-sequence-diagrams/
  *  (c) 2012-2017 Andrew Brampton (bramp.net)
  *  Simplified BSD license.
  */
@@ -1060,7 +1060,7 @@ if (typeof Snap != 'undefined') {
 
 
 /** js sequence diagrams
- *  https://bramp.github.io/js-sequence-diagrams/
+ *  https://bramp.net/js-sequence-diagrams/
  *  (c) 2012-2017 Andrew Brampton (bramp.net)
  *  Simplified BSD license.
  */
@@ -1107,7 +1107,7 @@ Diagram.prototype.drawSVG = function(container, options) {
     });
 }; // end of drawSVG
 /** js sequence diagrams
- *  https://bramp.github.io/js-sequence-diagrams/
+ *  https://bramp.net/js-sequence-diagrams/
  *  (c) 2012-2017 Andrew Brampton (bramp.net)
  *  Simplified BSD license.
  */
