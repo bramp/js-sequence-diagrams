@@ -1,4 +1,4 @@
-.PHONY: all install format format-check analyze lint js css font test test-ci fix upgrade check-upgrade clean veryclean
+.PHONY: all install format format-check analyze lint js css font site test test-ci fix upgrade check-upgrade clean veryclean
 
 NODE_MODULES := $(CURDIR)/node_modules/.bin
 
@@ -106,3 +106,19 @@ dist/%-min.js dist/%-min.js.map: dist/%.js
 		$< -o $@ \
 		--compress --comments \
 		--source-map "url='$*-min.js.map'"
+
+site: js css
+	rm -rf build/site
+	mkdir -p build/site/css build/site/js build/site/images
+	cp site/index.html build/site/
+	cp site/css/style.css build/site/css/
+	cp site/images/* build/site/images/
+	cp site/js/svginnerhtml.min.js build/site/js/
+	cp dist/sequence-diagram-min.js dist/sequence-diagram-min.js.map \
+		dist/sequence-diagram-snap-min.js dist/sequence-diagram-snap-min.js.map \
+		build/site/js/
+	cp dist/sequence-diagram-min.css dist/danielbd.woff dist/danielbd.woff2 build/site/css/
+	cp node_modules/jquery/dist/jquery.min.js build/site/js/jquery.min.js
+	cp node_modules/snapsvg/dist/snap.svg-min.js build/site/js/snap.svg-min.js
+	cp node_modules/underscore/underscore-min.js build/site/js/underscore-min.js
+	cp node_modules/webfontloader/webfontloader.js build/site/js/webfont.js

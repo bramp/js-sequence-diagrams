@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="google-site-verification" content="ozgnqb925nLPkhlk9qBcSvdsrY8xIZyrpnBOoDyY1hE" />
+    <link href="https://fonts.googleapis.com/css?family=Architects+Daughter" rel="stylesheet" type="text/css">
+
+    <!--[if lt IE 9]>
+    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <link rel="stylesheet" type="text/css" href="css/style.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="css/sequence-diagram-min.css" media="screen" />
+
+    <title>js-sequence-diagrams by bramp</title>
+    <link rel="canonical" href="https://bramp.net/js-sequence-diagrams/" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5BXJXV0Q4M"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-5BXJXV0Q4M");
+    </script>
+  </head>
+
+  <body>
+    <header>
+      <div class="inner">
+        <h1>js-sequence-diagrams</h1>
+        <!--<h2>Draws simple UML sequence diagrams from a textual representation</h2>-->
+        <h2>Turns text into UML sequence diagrams</h2>
+        <!--
+        <a href="https://github.com/bramp/svg-js-sequence-diagrams" class="button">
+        <small>View project on</small>GitHub</a>
+      -->
+      </div>
+      <a href="https://github.com/bramp/js-sequence-diagrams">
+        <img class="gh-forkme" src="https://s3.amazonaws.com/github/ribbons/forkme_right_white_ffffff.png" alt="Fork me on GitHub">
+      </a>
+    </header>
+
+    <div id="main">
+
+      <section id="demo">
+        <table align="center" class="inner">
+          <tr>
+            <td>
+            <h3>Demo. Try editing me below</h3>
+            <div class="editor-wrapper">
+              <div class="editor">Andrew->China: Says Hello
+Note right of China: China thinks\nabout it
+China-->Andrew: How are you?
+Andrew->>China: I am good thanks!</div>
+            </div>
+            Theme:
+            <select class="theme">
+              <option value="simple">Simple</option>
+              <option value="hand" selected>Hand drawn</option>
+            </select>
+            | <a href="#" class="download">Download as SVG</a>
+            </td>
+            <td class="diagram">This should be a diagram! If you don't see it you need Javascript enabled</td>
+          </tr>
+        </table>
+
+      </section>
+
+      <div class="inner">
+      <section id="info">
+        <h3>Intro</h3>
+        <p>A simple javascript library to turn text into vector <a href="http://en.wikipedia.org/wiki/Sequence_diagram">UML sequence diagrams</a>.
+          Heavily inspired by <a href="http://www.websequencediagrams.com/">websequencediagrams.com</a>, who offer a serverside solution. We use <a href="http://zaach.github.com/jison/">Jison</a> to parse the text, and <a href="http://snapsvg.io/">Snap.svg</a> to draw the image.</p>
+      </section>
+      <section id="examples">
+        <h3>Examples</h3>
+        <table>
+
+          <tr id="example1">
+            <td class="diagram"></td>
+            <td>
+              <div class="editor-wrapper">
+                <div class="editor">Title: Here is a title
+A->B: Normal line
+B-->C: Dashed line
+C->>D: Open arrow
+D-->>A: Dashed open arrow</div>
+              </div>
+              Theme:
+              <select class="theme">
+                <option value="simple">Simple</option>
+                <option value="hand" selected>Hand drawn</option>
+              </select>
+              | <a href="#" class="download">Download as SVG</a>
+            </td>
+          </tr>
+
+          <tr id="example2">
+            <td class="diagram"></td>
+            <td>
+              <div class="editor-wrapper">
+                <div class="editor"># Example of a comment.
+Note left of A: Note to the\n left of A
+Note right of A: Note to the\n right of A
+Note over A: Note over A
+Note over A,B: Note over both A and B</div>
+              </div>
+              Theme:
+              <select class="theme">
+                <option value="simple">Simple</option>
+                <option value="hand" selected>Hand drawn</option>
+              </select>
+              | <a href="#" class="download">Download as SVG</a>
+            </td>
+          </tr>
+
+          <tr id="example3">
+            <td class="diagram"></td>
+            <td>
+              <div class="editor-wrapper">
+                <div class="editor">participant C
+participant B
+participant A
+Note right of A: By listing the participants\n you can change their order</div>
+              </div>
+              Theme:
+              <select class="theme">
+                <option value="simple">Simple</option>
+                <option value="hand" selected>Hand drawn</option>
+              </select>
+              | <a href="#" class="download">Download as SVG</a>
+            </td>
+          </tr>
+
+        </table>
+      </section>
+      <section id="syntax">
+        <h3>Syntax</h3>
+        The following diagram shows the syntax for the diagrams. The exact grammar can be <a href="https://github.com/bramp/js-sequence-diagrams/blob/master/src/grammar.jison">found here</a> in bison format.<br /><br />
+        <div class="center"><img src="images/grammar.png"/></div>
+  <div class="right">
+    generated by <a name="Railroad-Diagram-Generator" class="signature" title="http://www.bottlecaps.de/rr/ui" href="http://www.bottlecaps.de/rr/ui">Railroad Diagram Generator</a>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><g transform="scale(0.177777777777777778)"><circle cx="45" cy="45" r="45" style="stroke:none; fill:#FFCC00"></circle><circle cx="45" cy="45" r="42" style="stroke:#332900; stroke-width:2px; fill:#FFCC00"></circle><line x1="15" y1="15" x2="75" y2="75" stroke="#332900" style="stroke-width:9px;"></line><line x1="15" y1="75" x2="75" y2="15" stroke="#332900" style="stroke-width:9px;"></line><text x="7" y="54" style="font-size:26px; font-family:Arial, Sans-serif; font-weight:bold; fill: #332900">R</text><text x="64" y="54" style="font-size:26px; font-family:Arial, Sans-serif; font-weight:bold; fill: #332900">R</text></g></svg>
+  </div>
+      </section>
+      <section id="usage">
+        <h3>Usage</h3>
+        <p>js-sequence-diagrams depends on <a href="https://snapsvg.io/">Snap.svg</a> and <a href="https://underscorejs.org/">Underscore.js</a> (or <a href="https://lodash.com/">lodash</a>). You can download all these files manually, or use "<a href="http://bower.io/">bower</a> install bramp/js-sequence-diagrams".</p>
+        <p>
+
+        Then include the following HTML:
+        <pre>&lt;script src=&quot;<a href="js/webfont.js">webfont.js</a>&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;<a href="js/snap.svg-min.js">snap.svg-min.js</a>&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;<a href="js/underscore-min.js">underscore-min.js</a>&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;<a href="js/sequence-diagram-min.js">sequence-diagram-min.js</a>&quot;&gt;&lt;/script&gt;
+</pre>
+and now you have two options. You can manually parse the text:
+<pre>
+&lt;div id=&quot;diagram&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  var diagram = Diagram.parse(&quot;A-&gt;B: Message&quot;);
+  diagram.drawSVG(&quot;diagram&quot;, {theme: &#39;hand&#39;});
+&lt;/script&gt;
+</pre>
+
+or use jQuery to do all the work:
+<pre>
+&lt;div class=&quot;diagram&quot;&gt;A-&gt;B: Message&lt;/div&gt;
+&lt;script&gt;
+$(&quot;.diagram&quot;).sequenceDiagram({theme: &#39;hand&#39;});
+&lt;/script&gt;
+</pre>
+
+</p>
+<p>More documentation is in the official <a href="https://github.com/bramp/js-sequence-diagrams/blob/master/README.md">README.md</a></p>
+
+      </section>
+      </div>
+
+    <footer>
+      <hr />
+      <div class="inner">
+        by <a href="https://bramp.net">Andrew Brampton</a> - <a href="https://github.com/bramp">github</a> - <a href="https://twitter.com/TheBramp">@TheBramp</a>
+      </div>
+    </footer>
+
+    <script src="js/jquery.min.js"></script>
+
+    <!-- Needed for the text editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.2.5/ace.js" type="text/javascript" charset="utf-8"></script>
+
+    <script src="js/webfont.js"></script>
+    <script src="js/snap.svg-min.js"></script>
+    <script src="js/underscore-min.js"></script>
+    <script src="js/sequence-diagram-snap-min.js"></script>
+
+    <script src="js/svginnerhtml.min.js"></script>
+    <script type="text/javascript">
+
+      function setup_editor(div) {
+
+        var editor_div = div.find(".editor");
+        var diagram_div = div.find(".diagram");
+        var theme_div = div.find(".theme");
+        var download_link = div.find('.download');
+
+        // Setup the editor diagram
+        var editor = ace.edit(editor_div.get(0));
+        editor.setTheme("ace/theme/crimson_editor");
+        editor.getSession().setMode("ace/mode/asciidoc");
+        editor.getSession().on('change', _.debounce(on_change, 100));
+
+        download_link.click(function(ev) {
+          var svg = diagram_div.find('svg')[0];
+          var width = parseInt(svg.width.baseVal.value);
+          var height = parseInt(svg.height.baseVal.value);
+          var data = editor.getValue();
+          var xml = '<?xml version="1.0" encoding="utf-8" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd"><svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" xmlns:xlink="http://www.w3.org/1999/xlink"><source><![CDATA[' + data + ']]></source>' + svg.innerHTML + '</svg>';
+
+          var a = $(this);
+          a.attr("download", "diagram.svg"); // TODO I could put title here
+          a.attr("href", "data:image/svg+xml," + encodeURIComponent(xml));
+        });
+
+        theme_div.change(on_change);
+        on_change();
+
+        function on_change() {
+          try {
+            var diagram = Diagram.parse(editor.getValue());
+
+            editor.getSession().setAnnotations([]);
+
+            // Clear out old diagram
+            diagram_div.html('');
+
+            var options = {
+              theme: theme_div.val(),
+              scale: 1
+            };
+
+            // Draw
+            diagram.drawSVG(diagram_div.get(0), options);
+
+          } catch(err) {
+            var annotation = {
+              type: "error", // also warning and information
+              column: 0,
+              row: 0,
+              text: err.message
+            };
+            if (err instanceof Diagram.ParseError) {
+              annotation.row    = err.loc.first_line - 1;
+              annotation.column = err.loc.first_column;
+            }
+            editor.getSession().setAnnotations([annotation]);
+            throw err;
+          }
+        }
+      }
+
+      $(document).ready(function() {
+        // Example diagrams
+        //$('.diagram').sequenceDiagram();
+
+        // Setup all the editors
+        setup_editor($('#demo'));
+        setup_editor($('#example1'));
+        setup_editor($('#example2'));
+        setup_editor($('#example3'));
+      });
+    </script>
+  </body>
+</html>

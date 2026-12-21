@@ -6,3 +6,5 @@ fonts/
 package-lock.json
 test/*.html
 src/
+site/index.html
+site/js/svginnerhtml.min.js

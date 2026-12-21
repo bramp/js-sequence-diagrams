@@ -47,6 +47,7 @@ module.exports = [
       "node_modules/*",
       "_site/*",
       "fonts/*",
+      "site/js/svginnerhtml.min.js",
     ],
   },
 ];
