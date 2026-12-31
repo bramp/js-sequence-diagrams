@@ -59,26 +59,40 @@ If you plan to use the hand drawn theme, don't forget to put the two font files 
 
 ## Usage
 
-You can use the Diagram class like:
+Use `Diagram.parse` when your diagram comes from JavaScript. Separate statements with a newline, then pass `drawSVG` a DOM element or its ID (without `#`):
 
 ```html
-<div id="diagram">Diagram will be placed here</div>
+<div id="diagram"></div>
 <script>
-  var d = Diagram.parse("A->B: Does something");
+  var source = ["Client->Server: Request", "Server-->Client: Response"].join("\n");
+  var d = Diagram.parse(source);
   var options = { theme: "simple" };
   d.drawSVG("diagram", options);
 </script>
 ```
 
-or use jQuery to do all the work:
+To target a class, pass an element such as `document.querySelector(".diagram")` instead of an ID. See [Options](#options) for the available themes and styling.
+
+### Using jQuery
+
+The jQuery plugin reads the text of each matching element and replaces it with a diagram. Put each statement on its own line. Use separate elements for independent diagrams:
 
 ```html
-<div class="diagram">A->B: Message</div>
+<div class="diagram">
+Client->Server: Sign in
+Server-->Client: Welcome
+</div>
+<div class="diagram">
+Client->Server: Sign out
+Server-->Client: Goodbye
+</div>
 <script>
   var options = { theme: "hand" };
   $(".diagram").sequenceDiagram(options);
 </script>
 ```
+
+If you already have the source in a variable, pass it directly to `Diagram.parse` as shown above. You don't need to put it in the page first.
 
 For full examples check out [the demo site](https://bramp.net/js-sequence-diagrams/).
 
